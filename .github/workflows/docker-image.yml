@@ -1,0 +1,40 @@
+name: Docker Image CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  get-version:
+    runs-on: ubuntu-latest
+    outputs:
+      apache_version: ${{ steps.extract.outputs.apache_version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract apache_version from Dockerfile
+        id: extract
+        run: |
+          VERSION=$(grep -E '^ARG[[:space:]]+apache_version=' Dockerfile | head -n1 | cut -d'=' -f2 | tr -d "\"' \r")
+          if [ -z "$VERSION" ]; then
+            echo "ARG apache_version not found in Dockerfile" >&2
+            exit 1
+          fi
+          echo "Found apache_version=$VERSION"
+          echo "apache_version=$VERSION" >> "$GITHUB_OUTPUT"
+  build:
+    needs: get-version
+    runs-on: ubuntu-latest
+    env:
+      APACHE_VERSION: ${{ needs.get-version.outputs.apache_version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            --build-arg apache_version=$APACHE_VERSION \
+            -t my-apache:$APACHE_VERSION .
