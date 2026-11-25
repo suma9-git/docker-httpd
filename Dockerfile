@@ -9,7 +9,7 @@ RUN cp -p /etc/localtime /etc/localtime_original && \
     ln -sf /usr/share/zoneinfo/America/Los_Angeles /etc/localtime
 
 LABEL Product="Apache HTTP $apache_version" \
-      SHIB.Version="3.0.4" \
+      SHIB.Version="3.0.4" 
       
 # http uses 4041 and https uses 4042 ports 
  
