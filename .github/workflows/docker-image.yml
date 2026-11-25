@@ -13,7 +13,7 @@ jobs:
     outputs:
       apache_version: ${{ steps.extract.outputs.apache_version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Extract apache_version from Dockerfile
         id: extract
@@ -31,7 +31,7 @@ jobs:
     env:
       APACHE_VERSION: ${{ needs.get-version.outputs.apache_version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Build Docker image
         run: |
