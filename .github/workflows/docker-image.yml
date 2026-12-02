@@ -40,7 +40,7 @@ jobs:
             -t my-apache:$APACHE_VERSION .
       - name: Verify Docker image
         run: |
-          docker image inspect myapp:test
+          docker image inspect my-apache:$APACHE_VERSION
           echo "Docker image successfully built"
 
   test:
