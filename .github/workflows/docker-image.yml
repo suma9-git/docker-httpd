@@ -38,3 +38,29 @@ jobs:
           docker build \
             --build-arg apache_version=$APACHE_VERSION \
             -t my-apache:$APACHE_VERSION .
+      - name: Verify Docker image
+        run: |
+          docker image inspect myapp:test
+          echo "Docker image successfully built"
+
+  test:
+    needs: get-version
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Docker container
+        run: |
+          docker run -d \
+          --name apachetest \
+          -p 8080:8080 \
+          my-apache:$APACHE_VERSION
+
+      - name: Test application health
+          run: |
+            for i in {1..20}; do
+             if curl -fsS http://localhost:8080/health; then
+             echo "Application is healthy"
+             exit 0
+             fi
+             echo "Waiting for application..."
+             sleep 3
+            done
