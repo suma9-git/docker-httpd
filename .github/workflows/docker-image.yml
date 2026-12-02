@@ -44,8 +44,10 @@ jobs:
           echo "Docker image successfully built"
 
   test:
-    needs: get-version
+    needs: [get-version, build]
     runs-on: ubuntu-latest
+    env:
+      APACHE_VERSION: ${{ needs.get-version.outputs.apache_version }}
     steps:
       - name: Run Docker container
         run: |
