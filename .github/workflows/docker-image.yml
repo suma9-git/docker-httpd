@@ -43,12 +43,6 @@ jobs:
           docker image inspect my-apache:$APACHE_VERSION
           echo "Docker image successfully built"
 
-  test:
-    needs: [get-version, build]
-    runs-on: ubuntu-latest
-    env:
-      APACHE_VERSION: ${{ needs.get-version.outputs.apache_version }}
-    steps:
       - name: Run Docker container
         run: |
           docker run -d \
@@ -59,7 +53,7 @@ jobs:
       - name: Test application health
         run: |
             for i in {1..20}; do
-             if curl -fsS http://localhost:8080/health; then
+             if curl -fsS http://localhost:80/health; then
              echo "Application is healthy"
              exit 0
              fi
