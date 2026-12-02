@@ -55,7 +55,7 @@ jobs:
           my-apache:$APACHE_VERSION
 
       - name: Test application health
-          run: |
+        run: |
             for i in {1..20}; do
              if curl -fsS http://localhost:8080/health; then
              echo "Application is healthy"
