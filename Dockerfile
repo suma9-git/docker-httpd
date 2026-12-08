@@ -30,6 +30,6 @@ RUN apt-get update -y \
 
 RUN cd /usr/local/apache2 && chown -R webmgr:webmgr *
 
-#CMD ["httpd-foreground"]
-CMD ["/usr/local/apache2/bin/apache2-foreground"]
+CMD ["httpd-foreground"]
+#CMD ["/usr/local/apache2/bin/apache2-foreground"]
 
