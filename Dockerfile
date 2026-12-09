@@ -1,4 +1,4 @@
-ARG apache_version=2.4.65
+ARG apache_version=2.4.71
 FROM httpd:$apache_version
 
 ARG apache_version
